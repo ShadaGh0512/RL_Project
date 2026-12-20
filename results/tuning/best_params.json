@@ -1,0 +1,50 @@
+{
+  "quick_mode": false,
+  "workload": "periodic",
+  "steps": 200,
+  "training_episodes": 1000,
+  "agent_seeds": [
+    42,
+    43,
+    44
+  ],
+  "validation_episodes": 20,
+  "validation_seed_start": 20000,
+  "selection_metric": "mean_total_cost",
+  "environment_config": {
+    "min_servers": 1,
+    "max_servers": 5,
+    "initial_servers": 3,
+    "capacity_per_server": 10,
+    "startup_delay": 1,
+    "server_cost": 1.0,
+    "queue_cost": 0.2,
+    "scaling_cost": 0.5
+  },
+  "best": {
+    "Q-Learning": {
+      "algorithm": "Q-Learning",
+      "alpha": 0.05,
+      "gamma": 0.9,
+      "epsilon_decay": 0.99,
+      "mean_total_cost": 750.6866666666666,
+      "mean_total_reward": -750.6866666666666,
+      "mean_average_queue": 2.055916666666667,
+      "mean_final_queue": 3.2999999999999994,
+      "mean_scaling_events": 36.56666666666666,
+      "std_cost_across_runs": 4.677393029835703
+    },
+    "SARSA": {
+      "algorithm": "SARSA",
+      "alpha": 0.05,
+      "gamma": 0.9,
+      "epsilon_decay": 0.99,
+      "mean_total_cost": 749.3866666666668,
+      "mean_total_reward": -749.3866666666668,
+      "mean_average_queue": 2.1171666666666664,
+      "mean_final_queue": 3.3333333333333335,
+      "mean_scaling_events": 38.233333333333334,
+      "std_cost_across_runs": 3.3736388201597998
+    }
+  }
+}
