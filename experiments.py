@@ -67,11 +67,19 @@ def tune_baselines(config, validation_workloads):
 
     # Search combinations of utilization and queue thresholds
     threshold_candidates = []
-    for upper, lower, queue in product(
-        (0.7, 0.8, 0.9), (0.2, 0.3, 0.4), (0, 10, 20)
+
+    
+    for upper, lower, queue, patience, cooldown in product(
+        (0.7, 0.8, 0.9),
+        (0.2, 0.3, 0.4),
+        (0, 10, 20),
+        (1, 2, 3, 5),
+        (0, 1, 2, 3)
     ):
+
         params = dict(upper_utilization=upper, lower_utilization=lower,
-                      queue_threshold=queue, low_patience=3, cooldown_steps=2)
+            queue_threshold=queue, low_patience=patience, cooldown_steps=cooldown)
+
         costs = [
             run_simulation(ThresholdController(**params), w, config)
             ["summary"]["total_cost"] for w in validation_workloads

@@ -54,24 +54,24 @@
       "threshold": {
         "upper_utilization": 0.9,
         "lower_utilization": 0.4,
-        "queue_threshold": 0,
-        "low_patience": 3,
-        "cooldown_steps": 2
+        "queue_threshold": 20,
+        "low_patience": 1,
+        "cooldown_steps": 0
       },
       "fixed_validation_cost": 601.2899999999998,
-      "threshold_validation_cost": 776.74
+      "threshold_validation_cost": 658.12
     },
     "periodic": {
       "fixed_initial_servers": 4,
       "threshold": {
         "upper_utilization": 0.9,
         "lower_utilization": 0.4,
-        "queue_threshold": 10,
-        "low_patience": 3,
-        "cooldown_steps": 2
+        "queue_threshold": 20,
+        "low_patience": 1,
+        "cooldown_steps": 0
       },
       "fixed_validation_cost": 882.3300000000002,
-      "threshold_validation_cost": 863.015
+      "threshold_validation_cost": 793.9649999999999
     },
     "bursty": {
       "fixed_initial_servers": 4,
@@ -79,11 +79,11 @@
         "upper_utilization": 0.7,
         "lower_utilization": 0.3,
         "queue_threshold": 0,
-        "low_patience": 3,
-        "cooldown_steps": 2
+        "low_patience": 2,
+        "cooldown_steps": 0
       },
       "fixed_validation_cost": 957.78,
-      "threshold_validation_cost": 939.43
+      "threshold_validation_cost": 883.9549999999999
     }
   },
   "protocol": "Scenario-specific training; paired unseen test traces."

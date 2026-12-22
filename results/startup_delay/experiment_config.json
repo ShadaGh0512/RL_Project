@@ -1,0 +1,227 @@
+{
+  "quick_mode": false,
+  "completed_delays": [
+    0,
+    1,
+    2,
+    4
+  ],
+  "requested_delays": [
+    0,
+    1,
+    2,
+    4
+  ],
+  "base_environment": {
+    "min_servers": 1,
+    "max_servers": 5,
+    "initial_servers": 3,
+    "capacity_per_server": 10,
+    "startup_delay": 1,
+    "server_cost": 1.0,
+    "queue_cost": 0.2,
+    "scaling_cost": 0.5
+  },
+  "scenarios": [
+    "steady",
+    "periodic",
+    "bursty"
+  ],
+  "training_episodes": 1000,
+  "steps": 200,
+  "agent_seeds": [
+    42,
+    43,
+    44
+  ],
+  "training_seed_starts": [
+    4000,
+    5000,
+    6000
+  ],
+  "validation_seed_start": 20000,
+  "validation_workloads": 20,
+  "test_seed_start": 32000,
+  "test_workloads": 30,
+  "selected_rl_parameters": {
+    "Q-Learning": {
+      "algorithm": "Q-Learning",
+      "alpha": 0.05,
+      "gamma": 0.9,
+      "epsilon_decay": 0.99,
+      "mean_total_cost": 750.6866666666666,
+      "mean_total_reward": -750.6866666666666,
+      "mean_average_queue": 2.055916666666667,
+      "mean_final_queue": 3.2999999999999994,
+      "mean_scaling_events": 36.56666666666666,
+      "std_cost_across_runs": 4.677393029835703
+    },
+    "SARSA": {
+      "algorithm": "SARSA",
+      "alpha": 0.05,
+      "gamma": 0.9,
+      "epsilon_decay": 0.99,
+      "mean_total_cost": 749.3866666666668,
+      "mean_total_reward": -749.3866666666668,
+      "mean_average_queue": 2.1171666666666664,
+      "mean_final_queue": 3.3333333333333335,
+      "mean_scaling_events": 38.233333333333334,
+      "std_cost_across_runs": 3.3736388201597998
+    }
+  },
+  "baseline_parameters": {
+    "0": {
+      "steady": {
+        "fixed_initial_servers": 3,
+        "threshold": {
+          "upper_utilization": 0.9,
+          "lower_utilization": 0.4,
+          "queue_threshold": 10,
+          "low_patience": 1,
+          "cooldown_steps": 0
+        },
+        "fixed_validation_cost": 601.2899999999998,
+        "threshold_validation_cost": 655.0499999999998
+      },
+      "periodic": {
+        "fixed_initial_servers": 4,
+        "threshold": {
+          "upper_utilization": 0.9,
+          "lower_utilization": 0.4,
+          "queue_threshold": 10,
+          "low_patience": 1,
+          "cooldown_steps": 0
+        },
+        "fixed_validation_cost": 882.3300000000002,
+        "threshold_validation_cost": 774.995
+      },
+      "bursty": {
+        "fixed_initial_servers": 4,
+        "threshold": {
+          "upper_utilization": 0.8,
+          "lower_utilization": 0.3,
+          "queue_threshold": 10,
+          "low_patience": 1,
+          "cooldown_steps": 0
+        },
+        "fixed_validation_cost": 957.78,
+        "threshold_validation_cost": 801.565
+      }
+    },
+    "1": {
+      "steady": {
+        "fixed_initial_servers": 3,
+        "threshold": {
+          "upper_utilization": 0.9,
+          "lower_utilization": 0.4,
+          "queue_threshold": 20,
+          "low_patience": 1,
+          "cooldown_steps": 0
+        },
+        "fixed_validation_cost": 601.2899999999998,
+        "threshold_validation_cost": 658.12
+      },
+      "periodic": {
+        "fixed_initial_servers": 4,
+        "threshold": {
+          "upper_utilization": 0.9,
+          "lower_utilization": 0.4,
+          "queue_threshold": 20,
+          "low_patience": 1,
+          "cooldown_steps": 0
+        },
+        "fixed_validation_cost": 882.3300000000002,
+        "threshold_validation_cost": 793.9649999999999
+      },
+      "bursty": {
+        "fixed_initial_servers": 4,
+        "threshold": {
+          "upper_utilization": 0.7,
+          "lower_utilization": 0.3,
+          "queue_threshold": 0,
+          "low_patience": 2,
+          "cooldown_steps": 0
+        },
+        "fixed_validation_cost": 957.78,
+        "threshold_validation_cost": 883.9549999999999
+      }
+    },
+    "2": {
+      "steady": {
+        "fixed_initial_servers": 3,
+        "threshold": {
+          "upper_utilization": 0.9,
+          "lower_utilization": 0.4,
+          "queue_threshold": 20,
+          "low_patience": 1,
+          "cooldown_steps": 0
+        },
+        "fixed_validation_cost": 601.2899999999998,
+        "threshold_validation_cost": 664.12
+      },
+      "periodic": {
+        "fixed_initial_servers": 4,
+        "threshold": {
+          "upper_utilization": 0.8,
+          "lower_utilization": 0.4,
+          "queue_threshold": 10,
+          "low_patience": 1,
+          "cooldown_steps": 0
+        },
+        "fixed_validation_cost": 882.3300000000002,
+        "threshold_validation_cost": 824.6
+      },
+      "bursty": {
+        "fixed_initial_servers": 4,
+        "threshold": {
+          "upper_utilization": 0.7,
+          "lower_utilization": 0.3,
+          "queue_threshold": 0,
+          "low_patience": 5,
+          "cooldown_steps": 1
+        },
+        "fixed_validation_cost": 957.78,
+        "threshold_validation_cost": 962.7300000000001
+      }
+    },
+    "4": {
+      "steady": {
+        "fixed_initial_servers": 3,
+        "threshold": {
+          "upper_utilization": 0.9,
+          "lower_utilization": 0.4,
+          "queue_threshold": 20,
+          "low_patience": 1,
+          "cooldown_steps": 3
+        },
+        "fixed_validation_cost": 601.2899999999998,
+        "threshold_validation_cost": 675.605
+      },
+      "periodic": {
+        "fixed_initial_servers": 4,
+        "threshold": {
+          "upper_utilization": 0.7,
+          "lower_utilization": 0.4,
+          "queue_threshold": 10,
+          "low_patience": 3,
+          "cooldown_steps": 0
+        },
+        "fixed_validation_cost": 882.3300000000002,
+        "threshold_validation_cost": 894.8950000000001
+      },
+      "bursty": {
+        "fixed_initial_servers": 4,
+        "threshold": {
+          "upper_utilization": 0.7,
+          "lower_utilization": 0.2,
+          "queue_threshold": 0,
+          "low_patience": 3,
+          "cooldown_steps": 0
+        },
+        "fixed_validation_cost": 957.78,
+        "threshold_validation_cost": 1027.6399999999999
+      }
+    }
+  },
+  "protocol": "Paired workload traces across controllers and delays; fresh RL training and validation-tuned baselines for each scenario and delay; RL hyperparameters held fixed across delays."
+}
