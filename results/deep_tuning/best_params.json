@@ -1,0 +1,93 @@
+{
+  "quick_mode": false,
+  "complete": true,
+  "completed_candidates": 12,
+  "total_candidates": 12,
+  "workload": "periodic",
+  "environment_config": {
+    "min_servers": 1,
+    "max_servers": 5,
+    "initial_servers": 3,
+    "capacity_per_server": 10,
+    "startup_delay": 1,
+    "server_cost": 1.0,
+    "queue_cost": 0.2,
+    "scaling_cost": 0.5
+  },
+  "steps": 200,
+  "training_episodes": 300,
+  "agent_seeds": [
+    42,
+    43
+  ],
+  "training_seed_starts": [
+    0,
+    1000
+  ],
+  "validation_seed_start": 20000,
+  "validation_workloads": 20,
+  "grid": {
+    "learning_rate": [
+      0.0001,
+      0.0003,
+      0.001
+    ],
+    "gamma": [
+      0.9,
+      0.99
+    ]
+  },
+  "selection_metric": "mean_validation_cost",
+  "best": {
+    "DQN": {
+      "algorithm": "DQN",
+      "learning_rate": 0.0003,
+      "gamma": 0.9,
+      "training_episodes": 300,
+      "training_runs": 2,
+      "mean_validation_cost": 772.245,
+      "std_validation_cost_across_seeds": 0.0,
+      "mean_validation_queue": 3.1755000000000004,
+      "mean_validation_completion_rate": 99.92129800880005,
+      "params": {
+        "hidden_size": 64,
+        "learning_rate": 0.0003,
+        "gamma": 0.9,
+        "epsilon_start": 1.0,
+        "epsilon_min": 0.05,
+        "epsilon_decay": 0.99,
+        "replay_capacity": 50000,
+        "batch_size": 64,
+        "learning_starts": 500,
+        "train_every": 4,
+        "target_sync_updates": 200,
+        "gradient_clip": 10.0
+      }
+    },
+    "Double DQN": {
+      "algorithm": "Double DQN",
+      "learning_rate": 0.0003,
+      "gamma": 0.9,
+      "training_episodes": 300,
+      "training_runs": 2,
+      "mean_validation_cost": 773.4200000000001,
+      "std_validation_cost_across_seeds": 1.1750000000000114,
+      "mean_validation_queue": 3.2036249999999997,
+      "mean_validation_completion_rate": 99.92129800880005,
+      "params": {
+        "hidden_size": 64,
+        "learning_rate": 0.0003,
+        "gamma": 0.9,
+        "epsilon_start": 1.0,
+        "epsilon_min": 0.05,
+        "epsilon_decay": 0.99,
+        "replay_capacity": 50000,
+        "batch_size": 64,
+        "learning_starts": 500,
+        "train_every": 4,
+        "target_sync_updates": 200,
+        "gradient_clip": 10.0
+      }
+    }
+  }
+}

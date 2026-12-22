@@ -1,0 +1,294 @@
+{
+  "quick_mode": false,
+  "complete": true,
+  "completed_cases": [
+    {
+      "startup_delay": 1,
+      "training_budget": 1000,
+      "scenario": "steady",
+      "environment": {
+        "min_servers": 1,
+        "max_servers": 5,
+        "initial_servers": 3,
+        "capacity_per_server": 10,
+        "startup_delay": 1,
+        "server_cost": 1.0,
+        "queue_cost": 0.2,
+        "scaling_cost": 0.5
+      },
+      "agent_seeds": [
+        42,
+        43,
+        44
+      ],
+      "training_seed_starts": {
+        "42": 4000,
+        "43": 5000,
+        "44": 6000
+      },
+      "baseline_parameters": {
+        "fixed_initial_servers": 3,
+        "threshold": {
+          "upper_utilization": 0.9,
+          "lower_utilization": 0.4,
+          "queue_threshold": 20,
+          "low_patience": 1,
+          "cooldown_steps": 0
+        },
+        "fixed_validation_cost": 601.2899999999998,
+        "threshold_validation_cost": 658.12
+      },
+      "tabular_checkpoint_source": "results\\comparison"
+    },
+    {
+      "startup_delay": 1,
+      "training_budget": 1000,
+      "scenario": "periodic",
+      "environment": {
+        "min_servers": 1,
+        "max_servers": 5,
+        "initial_servers": 3,
+        "capacity_per_server": 10,
+        "startup_delay": 1,
+        "server_cost": 1.0,
+        "queue_cost": 0.2,
+        "scaling_cost": 0.5
+      },
+      "agent_seeds": [
+        42,
+        43,
+        44
+      ],
+      "training_seed_starts": {
+        "42": 4000,
+        "43": 5000,
+        "44": 6000
+      },
+      "baseline_parameters": {
+        "fixed_initial_servers": 4,
+        "threshold": {
+          "upper_utilization": 0.9,
+          "lower_utilization": 0.4,
+          "queue_threshold": 20,
+          "low_patience": 1,
+          "cooldown_steps": 0
+        },
+        "fixed_validation_cost": 882.3300000000002,
+        "threshold_validation_cost": 793.9649999999999
+      },
+      "tabular_checkpoint_source": "results\\comparison"
+    },
+    {
+      "startup_delay": 1,
+      "training_budget": 1000,
+      "scenario": "bursty",
+      "environment": {
+        "min_servers": 1,
+        "max_servers": 5,
+        "initial_servers": 3,
+        "capacity_per_server": 10,
+        "startup_delay": 1,
+        "server_cost": 1.0,
+        "queue_cost": 0.2,
+        "scaling_cost": 0.5
+      },
+      "agent_seeds": [
+        42,
+        43,
+        44
+      ],
+      "training_seed_starts": {
+        "42": 4000,
+        "43": 5000,
+        "44": 6000
+      },
+      "baseline_parameters": {
+        "fixed_initial_servers": 4,
+        "threshold": {
+          "upper_utilization": 0.7,
+          "lower_utilization": 0.3,
+          "queue_threshold": 0,
+          "low_patience": 2,
+          "cooldown_steps": 0
+        },
+        "fixed_validation_cost": 957.78,
+        "threshold_validation_cost": 883.9549999999999
+      },
+      "tabular_checkpoint_source": "results\\comparison"
+    },
+    {
+      "startup_delay": 4,
+      "training_budget": 3000,
+      "scenario": "steady",
+      "environment": {
+        "min_servers": 1,
+        "max_servers": 5,
+        "initial_servers": 3,
+        "capacity_per_server": 10,
+        "startup_delay": 4,
+        "server_cost": 1.0,
+        "queue_cost": 0.2,
+        "scaling_cost": 0.5
+      },
+      "agent_seeds": [
+        42,
+        43,
+        44
+      ],
+      "training_seed_starts": {
+        "42": 40000,
+        "43": 50000,
+        "44": 60000
+      },
+      "baseline_parameters": {
+        "fixed_initial_servers": 3,
+        "threshold": {
+          "upper_utilization": 0.9,
+          "lower_utilization": 0.4,
+          "queue_threshold": 20,
+          "low_patience": 1,
+          "cooldown_steps": 3
+        },
+        "fixed_validation_cost": 601.2899999999998,
+        "threshold_validation_cost": 675.605
+      },
+      "tabular_checkpoint_source": "results\\training_budget"
+    },
+    {
+      "startup_delay": 4,
+      "training_budget": 3000,
+      "scenario": "periodic",
+      "environment": {
+        "min_servers": 1,
+        "max_servers": 5,
+        "initial_servers": 3,
+        "capacity_per_server": 10,
+        "startup_delay": 4,
+        "server_cost": 1.0,
+        "queue_cost": 0.2,
+        "scaling_cost": 0.5
+      },
+      "agent_seeds": [
+        42,
+        43,
+        44
+      ],
+      "training_seed_starts": {
+        "42": 40000,
+        "43": 50000,
+        "44": 60000
+      },
+      "baseline_parameters": {
+        "fixed_initial_servers": 4,
+        "threshold": {
+          "upper_utilization": 0.7,
+          "lower_utilization": 0.4,
+          "queue_threshold": 10,
+          "low_patience": 3,
+          "cooldown_steps": 0
+        },
+        "fixed_validation_cost": 882.3300000000002,
+        "threshold_validation_cost": 894.8950000000001
+      },
+      "tabular_checkpoint_source": "results\\training_budget"
+    },
+    {
+      "startup_delay": 4,
+      "training_budget": 3000,
+      "scenario": "bursty",
+      "environment": {
+        "min_servers": 1,
+        "max_servers": 5,
+        "initial_servers": 3,
+        "capacity_per_server": 10,
+        "startup_delay": 4,
+        "server_cost": 1.0,
+        "queue_cost": 0.2,
+        "scaling_cost": 0.5
+      },
+      "agent_seeds": [
+        42,
+        43,
+        44
+      ],
+      "training_seed_starts": {
+        "42": 40000,
+        "43": 50000,
+        "44": 60000
+      },
+      "baseline_parameters": {
+        "fixed_initial_servers": 4,
+        "threshold": {
+          "upper_utilization": 0.7,
+          "lower_utilization": 0.2,
+          "queue_threshold": 0,
+          "low_patience": 3,
+          "cooldown_steps": 0
+        },
+        "fixed_validation_cost": 957.78,
+        "threshold_validation_cost": 1027.6399999999999
+      },
+      "tabular_checkpoint_source": "results\\training_budget"
+    }
+  ],
+  "requested_delays": [
+    1,
+    4
+  ],
+  "steps": 200,
+  "test_seed_start": 35000,
+  "test_workloads": 30,
+  "deep_hyperparameters": {
+    "DQN": {
+      "algorithm": "DQN",
+      "learning_rate": 0.0003,
+      "gamma": 0.9,
+      "training_episodes": 300,
+      "training_runs": 2,
+      "mean_validation_cost": 772.245,
+      "std_validation_cost_across_seeds": 0.0,
+      "mean_validation_queue": 3.1755000000000004,
+      "mean_validation_completion_rate": 99.92129800880005,
+      "params": {
+        "hidden_size": 64,
+        "learning_rate": 0.0003,
+        "gamma": 0.9,
+        "epsilon_start": 1.0,
+        "epsilon_min": 0.05,
+        "epsilon_decay": 0.99,
+        "replay_capacity": 50000,
+        "batch_size": 64,
+        "learning_starts": 500,
+        "train_every": 4,
+        "target_sync_updates": 200,
+        "gradient_clip": 10.0
+      }
+    },
+    "Double DQN": {
+      "algorithm": "Double DQN",
+      "learning_rate": 0.0003,
+      "gamma": 0.9,
+      "training_episodes": 300,
+      "training_runs": 2,
+      "mean_validation_cost": 773.4200000000001,
+      "std_validation_cost_across_seeds": 1.1750000000000114,
+      "mean_validation_queue": 3.2036249999999997,
+      "mean_validation_completion_rate": 99.92129800880005,
+      "params": {
+        "hidden_size": 64,
+        "learning_rate": 0.0003,
+        "gamma": 0.9,
+        "epsilon_start": 1.0,
+        "epsilon_min": 0.05,
+        "epsilon_decay": 0.99,
+        "replay_capacity": 50000,
+        "batch_size": 64,
+        "learning_starts": 500,
+        "train_every": 4,
+        "target_sync_updates": 200,
+        "gradient_clip": 10.0
+      }
+    }
+  },
+  "protocol": "Six controllers on identical held-out traces. All learned controllers have the same training budget and workload ranges within each case. Delay=1 and delay=4 use different budgets; this is not an isolated delay experiment."
+}
