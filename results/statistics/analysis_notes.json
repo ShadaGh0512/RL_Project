@@ -1,0 +1,31 @@
+{
+  "scenarios": [
+    "steady",
+    "periodic",
+    "bursty"
+  ],
+  "cases": [
+    [
+      1,
+      1000
+    ],
+    [
+      4,
+      3000
+    ]
+  ],
+  "primary_outcome": "total_cost; average_queue is secondary",
+  "families": "Separate per analysis and metric: 90 workload comparisons, 84 training comparisons",
+  "corrections": "Holm p-values; Bonferroni simultaneous 95% t confidence intervals",
+  "workload_analysis": "Conditional on fitted agents; assumes independent workload traces",
+  "training_analysis": "Independent-agent Welch/one-sample t approximation on fixed test traces; only 3 agents per RL method",
+  "limitations": [
+    "Neither analysis jointly estimates training and workload uncertainty.",
+    "Three training seeds give imprecise estimates; t assumptions cannot be checked reliably.",
+    "Zero-variance contrasts are degenerate approximations, not proof of certainty.",
+    "No isolated delay effect is estimated: delay and training budget change together.",
+    "To isolate delay, compare delays at the same budget with matched workload-generation settings.",
+    "Workload IDs match across cases; confirm generator parameters were also identical.",
+    "Familywise coverage relies on the individual t-interval assumptions."
+  ]
+}

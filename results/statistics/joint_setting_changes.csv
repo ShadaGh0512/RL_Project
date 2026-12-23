@@ -1,0 +1,37 @@
+metric,scenario,algorithm,delay1_budget1000_mean,delay4_budget3000_mean,joint_change_difference,interpretation
+total_cost,steady,Fixed Capacity,601.5333333333332,601.5333333333332,0.0,Joint delay/budget change; not an isolated startup-delay effect
+total_cost,steady,Threshold-Based,660.2900000000002,674.8466666666667,14.556666666666501,Joint delay/budget change; not an isolated startup-delay effect
+total_cost,steady,Q-Learning,601.5333333333333,601.5333333333333,0.0,Joint delay/budget change; not an isolated startup-delay effect
+total_cost,steady,SARSA,601.5333333333333,601.5333333333333,0.0,Joint delay/budget change; not an isolated startup-delay effect
+total_cost,steady,DQN,620.46,711.1744444444445,90.71444444444444,Joint delay/budget change; not an isolated startup-delay effect
+total_cost,steady,Double DQN,620.4088888888889,711.0711111111111,90.66222222222223,Joint delay/budget change; not an isolated startup-delay effect
+total_cost,periodic,Fixed Capacity,867.2000000000002,867.2000000000002,0.0,Joint delay/budget change; not an isolated startup-delay effect
+total_cost,periodic,Threshold-Based,794.17,900.5,106.33000000000004,Joint delay/budget change; not an isolated startup-delay effect
+total_cost,periodic,Q-Learning,754.761111111111,900.3922222222221,145.63111111111118,Joint delay/budget change; not an isolated startup-delay effect
+total_cost,periodic,SARSA,735.6188888888888,885.2355555555555,149.61666666666667,Joint delay/budget change; not an isolated startup-delay effect
+total_cost,periodic,DQN,759.2555555555557,1327.457777777778,568.2022222222222,Joint delay/budget change; not an isolated startup-delay effect
+total_cost,periodic,Double DQN,753.7422222222223,1401.43,647.6877777777778,Joint delay/budget change; not an isolated startup-delay effect
+total_cost,bursty,Fixed Capacity,961.7466666666667,961.7466666666667,0.0,Joint delay/budget change; not an isolated startup-delay effect
+total_cost,bursty,Threshold-Based,894.3966666666669,1041.7066666666667,147.30999999999983,Joint delay/budget change; not an isolated startup-delay effect
+total_cost,bursty,Q-Learning,897.0333333333335,987.1055555555556,90.07222222222208,Joint delay/budget change; not an isolated startup-delay effect
+total_cost,bursty,SARSA,907.1333333333334,1009.2666666666667,102.13333333333321,Joint delay/budget change; not an isolated startup-delay effect
+total_cost,bursty,DQN,1016.0644444444443,1646.7411111111112,630.6766666666668,Joint delay/budget change; not an isolated startup-delay effect
+total_cost,bursty,Double DQN,1015.1222222222223,1696.722222222222,681.5999999999997,Joint delay/budget change; not an isolated startup-delay effect
+average_queue,steady,Fixed Capacity,0.03833333333333334,0.03833333333333334,0.0,Joint delay/budget change; not an isolated startup-delay effect
+average_queue,steady,Threshold-Based,0.126,0.5653333333333334,0.43933333333333335,Joint delay/budget change; not an isolated startup-delay effect
+average_queue,steady,Q-Learning,0.03833333333333334,0.03833333333333334,0.0,Joint delay/budget change; not an isolated startup-delay effect
+average_queue,steady,SARSA,0.03833333333333334,0.03833333333333334,0.0,Joint delay/budget change; not an isolated startup-delay effect
+average_queue,steady,DQN,4.240666666666667,5.838666666666666,1.597999999999999,Joint delay/budget change; not an isolated startup-delay effect
+average_queue,steady,Double DQN,4.239944444444445,5.839555555555553,1.5996111111111082,Joint delay/budget change; not an isolated startup-delay effect
+average_queue,periodic,Fixed Capacity,1.6799999999999997,1.6799999999999997,0.0,Joint delay/budget change; not an isolated startup-delay effect
+average_queue,periodic,Threshold-Based,0.7146666666666665,0.8049999999999998,0.09033333333333338,Joint delay/budget change; not an isolated startup-delay effect
+average_queue,periodic,Q-Learning,2.4844444444444447,4.506611111111111,2.0221666666666662,Joint delay/budget change; not an isolated startup-delay effect
+average_queue,periodic,SARSA,1.9053333333333333,3.3417222222222223,1.436388888888889,Joint delay/budget change; not an isolated startup-delay effect
+average_queue,periodic,DQN,2.8247222222222224,16.530055555555556,13.705333333333334,Joint delay/budget change; not an isolated startup-delay effect
+average_queue,periodic,Double DQN,2.641888888888889,18.646166666666666,16.004277777777776,Joint delay/budget change; not an isolated startup-delay effect
+average_queue,bursty,Fixed Capacity,4.043666666666667,4.043666666666667,0.0,Joint delay/budget change; not an isolated startup-delay effect
+average_queue,bursty,Threshold-Based,2.947833333333334,2.4026666666666667,-0.5451666666666672,Joint delay/budget change; not an isolated startup-delay effect
+average_queue,bursty,Q-Learning,0.7797222222222222,2.9936111111111114,2.2138888888888895,Joint delay/budget change; not an isolated startup-delay effect
+average_queue,bursty,SARSA,1.0602777777777777,2.538888888888889,1.4786111111111115,Joint delay/budget change; not an isolated startup-delay effect
+average_queue,bursty,DQN,10.560500000000001,25.73255555555556,15.17205555555556,Joint delay/budget change; not an isolated startup-delay effect
+average_queue,bursty,Double DQN,10.52138888888889,27.030277777777776,16.508888888888887,Joint delay/budget change; not an isolated startup-delay effect
