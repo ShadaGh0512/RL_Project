@@ -1,49 +1,95 @@
 # Cloud Server Auto-scaling
 
-This project compares two reinforcement learning algorithms with two rule-based baselines for cloud server autoscaling. At each simulation step, a controller can add one server, remove one server, or keep the current capacity. The objective is to minimize the combined cost of provisioned servers, requests left waiting, and scaling actions.
+This project studies how reinforcement learning can control cloud server capacity while balancing server costs and request congestion. It compares six controllers: **Fixed Capacity, Threshold-Based, Q-Learning, SARSA, DQN, and Double DQN**.
 
-The custom Python simulator uses reproducible synthetic traffic with steady, periodic, and bursty patterns. In the comparison experiment, each episode lasts 200 steps, the server pool supports 1–5 servers, and each active server can process up to 10 requests per step. A newly requested server starts serving one step after it is added. Requests that cannot be served carry over in the queue.
+At each simulation step, a controller can remove one active server, keep the current capacity, or request one additional server. The objective is to minimize the combined cost of provisioned servers, queued requests, and accepted scaling actions.
+
+The project includes a custom simulator, reproducible synthetic workloads, validation-based hyperparameter tuning, held-out evaluation, startup-delay and training-budget experiments, a desktop demonstration, statistical analysis, and chart generation.
+
+## Environment and workloads
+
+The workload generator creates **steady, periodic, and bursty** request arrivals using seeded Poisson sampling. These are illustrative synthetic traces, not real cloud measurements. Workload values and server capacities are measured in **requests per simulation step**, not requests per second.
+
+The standard comparison uses 200-step episodes, 1–5 servers, and a processing capacity of 10 requests per active server per step. Its startup delay is one step. Additional experiments investigate delays of 0, 1, 2, and 4 steps. Experiment metadata records the actual configuration used.
+
+Each step activates ready servers, applies the scaling action, adds arrivals, serves requests up to active capacity, calculates costs, and advances startup timers. Requests not served remain queued. Pending servers are billed while starting. Actions that would exceed server limits have no effect.
+
+The reward is:
+
+```text
+reward = -(server_cost + queue_cost + scaling_cost)
+```
+
+The environment's default cost weights are 1.0 per provisioned server per step, 0.2 per request remaining queued, and 0.5 per accepted scaling action. Costs use simulated units, not actual cloud prices. Average queue is an end-of-step backlog measure, not measured response time. Requests still waiting when an episode ends are reported as the final queue.
+
+Controllers observe current server and queue information and the most recently observed arrivals, not future traffic. The tabular agents use discretized queue and demand values together with server counts and startup timers. The deep agents encode the same state information for neural networks. This compact representation is an approximation; hidden workload dynamics can make it partially observable.
 
 ## Requirements
 
-- Python 3.10 or newer
-- NumPy for training, tuning, and evaluation
-- Matplotlib with a desktop GUI backend for the interactive simulator
+- Python 3.10 or newer.
+- NumPy for numerical operations and tabular agents.
+- Matplotlib for charts and the desktop interface.
+- PyTorch for DQN, Double DQN, and deep experiments.
+- SciPy for statistical analysis.
 
-Open a terminal in the project folder, then install the dependencies:
+From the project folder, install the dependencies:
 
 ```bash
-python -m pip install numpy matplotlib
+python -m pip install numpy matplotlib torch scipy
 ```
+
+The deep agents can run on CPU; a GPU is not required.
 
 ## Project files
 
 | File | Purpose |
 |---|---|
-| `environment.py` | Implements the server pool, startup timers, request queue, scaling actions, rewards, and episode metrics. |
-| `workloads.py` | Generates seeded steady, periodic, and bursty request traces. |
-| `controllers.py` | Implements the fixed-capacity and threshold baselines and a shared episode runner. |
-| `q_learning.py` | Implements the tabular Q-learning agent, training and evaluation, and saving and loading of checkpoints. |
-| `sarsa.py` | Implements SARSA, which updates its Q-table using the next action selected during training. |
-| `hyperparameter_tuning.py` | Searches learning rate, discount factor, and exploration decay separately for Q-learning and SARSA using periodic validation traces. |
-| `experiments.py` | Trains fresh agents for each workload, tunes the baselines on validation traces, and evaluates all four controllers on the same held-out traces. |
-| `simulator.py` | Opens the desktop demo for manual control, threshold control, Q-learning, and SARSA. |
-| `README.md` | Explains setup, usage, and experiment outputs. |
+| `environment.py` | Server pool, startup timers, request queue, actions, reward, and episode metrics. |
+| `workloads.py` | Seeded steady, periodic, and bursty request traces. |
+| `controllers.py` | Fixed-capacity and threshold baselines, plus the shared simulation runner. |
+| `q_learning.py` | Tabular Q-learning, training, evaluation, and JSON checkpoint saving/loading. |
+| `sarsa.py` | Tabular SARSA, using the next action selected during training in its update. |
+| `hyperparameter_tuning.py` | Validation-only search for Q-learning and SARSA settings. |
+| `experiments.py` | Initial four-controller comparison, workload-specific training, baseline tuning, and held-out evaluation. |
+| `startup_delay_experiment.py` | Retrains tabular agents and retunes baselines at startup delays 0, 1, 2, and 4. |
+| `training_budget_experiment.py` | Compares 1,000 and 3,000 training episodes at startup delay 4 for all three workloads. |
+| `deep_rl_agents.py` | State encoding, replay buffer, neural networks, DQN and Double DQN, training, evaluation, and checkpoints. |
+| `deep_hyperparameter_tuning.py` | Validation-only learning-rate and discount-factor search for DQN and Double DQN. |
+| `deep_rl_experiments.py` | Final six-controller comparison at delay 1 / 1,000 episodes and delay 4 / 3,000 episodes. |
+| `simulator.py` | Interactive desktop demo with manual and automatic control, workload selection, and startup-delay selection. |
+| `statistical_analysis.py` | Paired workload tests, separate training-seed analysis, multiple-comparison corrections, and descriptive statistics. |
+| `generate_figures.py` | Generates 13 figures from saved results. |
+| `README.md` | Setup, execution order, outputs, and interpretation notes. |
 
-Keep the Python files together in one folder.
+Keep these Python files together in the project folder.
 
-## Run the full experiment
+## Run the complete pipeline
 
-Run these commands in order from the project folder:
+Run commands from the project folder so relative `results/` paths resolve correctly:
 
 ```bash
 python hyperparameter_tuning.py
 python experiments.py
+python startup_delay_experiment.py
+python training_budget_experiment.py
+python deep_hyperparameter_tuning.py
+python deep_rl_experiments.py
+python statistical_analysis.py
+python generate_figures.py
 ```
 
-1. **Tune the agents.** The first script tests 27 combinations per algorithm, with three seeds and 1,000 episodes per training run. It selects the settings with the lowest mean validation cost and writes `results/tuning/best_params.json`.
-2. **Train and evaluate.** The second script reads that JSON file, trains three agents per algorithm for each workload pattern, and evaluates all four controllers on 30 shared held-out traces per pattern. Lower mean total cost is better.
+The stages work as follows:
 
+1. **Tabular tuning:** tests 27 combinations per algorithm, three training seeds, and 1,000 episodes per run on periodic traffic. Settings are selected using 20 validation traces and saved to `results/tuning/best_params.json`.
+2. **Initial comparison:** trains three fresh agents per tabular algorithm and workload, tunes both baselines on validation data, and evaluates four controllers on 30 shared held-out traces per workload.
+3. **Startup-delay experiment:** varies startup delay while keeping the training budget fixed. Agents are trained afresh and baselines are retuned for each workload/delay. The selected tabular learning hyperparameters remain fixed.
+4. **Training-budget experiment:** at delay 4, continues each tabular agent from 1,000 to 3,000 episodes. Evaluation uses a separate checkpoint copy to preserve the training agent's random state. Baselines do not train; their results are repeated at both budgets.
+5. **Deep tuning:** tests six settings per deep algorithm: three learning rates and two discount factors. Each candidate uses two seeds and 300 training episodes on periodic traffic at delay 1. Selection uses validation traces, not held-out test results.
+6. **Six-controller comparison:** reuses the saved tabular checkpoints and validation-selected baselines from `comparison/` and `training_budget/`, then trains the deep agents with matching per-case training budgets and workload seed ranges. All six controllers are evaluated on the same 30 fresh held-out traces for each workload and case.
+7. **Statistics:** analyzes the full combined six-controller results, reporting corrected pairwise comparisons and descriptive changes between settings.
+8. **Figures:** reads the saved CSVs and exports charts without retraining or evaluating any agents.
+
+Run the deep comparison **without `--delay`** to create one combined `results/deep_comparison/` folder containing both cases. Optional `--delay 1` or `--delay 4` runs create separate suffixed folders.
 
 ## Open the desktop demo
 
@@ -53,37 +99,83 @@ After the full experiment has saved the model checkpoints, run:
 python simulator.py
 ```
 
-- **Mode** cycles through Manual, Threshold, Q-learning, and SARSA. The learned modes appear when their checkpoints exist for the current traffic pattern.
-- **Traffic** cycles through periodic, steady, and bursty traffic. It starts a fresh episode and loads the corresponding controllers.
-- **Run/Pause** controls timed playback. **Step** pauses playback and advances one step.
-- **Add server** and **Remove server** each apply a scaling action and advance one step in Manual mode.
-- **Reset** replays the current trace from step zero. The speed slider controls how long the window waits between steps.
+Optional starting settings:
 
-The demo loads one trained checkpoint per algorithm and workload. Use the comparison CSVs for results across training seeds and test traces.
+```bash
+python simulator.py --results results --delay 4 --workload bursty --seed 42
+```
 
-## Quick pipeline check
+The interface supports Manual, Fixed Capacity, Threshold, Q-Learning, SARSA, DQN, and Double DQN modes. Learned controllers are available when compatible checkpoints can be loaded.
 
-Use these commands for a short trial before running the full grid:
+- **Controller selection:** switches the policy and starts a fresh episode.
+- **Workload selection:** switches between steady, periodic, and bursty traffic and starts a fresh episode.
+- **Startup-delay selection:** switches between 0, 1, 2, and 4 steps and reloads compatible experiment cases.
+- **Run/Pause and Step:** control playback or advance one decision at a time.
+- **Add server / Remove server:** apply a scaling action and advance one step in Manual mode.
+- **Reset:** restarts the current trace. The speed slider adjusts playback timing.
+
+
+## Quick integration checks
+
+Check the initial tabular pipeline with:
 
 ```bash
 python hyperparameter_tuning.py --quick
 python experiments.py --quick --params results/tuning_smoke/best_params.json
-python simulator.py --results results/comparison_smoke
 ```
 
-Quick mode uses a much smaller training and evaluation budget. Use the full experiment for results in the report or presentation.
+After **full tabular tuning** exists, additional shortened checks are available:
+
+```bash
+python startup_delay_experiment.py --quick
+python training_budget_experiment.py --quick
+python deep_hyperparameter_tuning.py --quick
+python deep_rl_experiments.py --quick
+```
+
+The deep tuning script requires the original **full** tabular tuning file even in quick mode. The quick deep comparison also requires full tabular tuning and a completed deep tuning file; it can use the deep smoke-tuning output if the full deep tuning file does not exist.
+
+Quick checks use separate `_smoke` output folders and reduced budgets. They verify integration and do not provide quality results. The statistics and figure scripts expect complete full-run data. The current desktop demo does not load smoke checkpoints.
 
 ## Generated results
 
-| Output | Contents |
+| Folder or file | Contents |
 |---|---|
-| `results/tuning/best_params.json` | Selected settings for both learning agents and the simulator configuration. |
-| `results/tuning/grid_results.csv` | Mean validation metrics for each hyperparameter combination. |
-| `results/tuning/validation_runs.csv` | Validation scores for individual training seeds. |
-| `results/comparison/summary.csv` | Aggregate cost, queue, completion, and scaling metrics by controller and workload. Start here for the final comparison. |
-| `results/comparison/test_runs.csv` | Detailed metrics for individual test traces and agents. |
-| `results/comparison/learning_curves.csv` | Reward per training episode for plotting learning curves. |
-| `results/comparison/experiment_config.json` | Simulator settings, seed ranges, and selected baseline parameters. |
-| `results/comparison/models/` | Saved Q-learning and SARSA checkpoints by workload and training seed. |
+| `results/tuning/` | Selected tabular settings, grid results, and validation records. |
+| `results/comparison/` | Initial four-controller summaries, test records, learning curves, metadata, and tabular checkpoints. |
+| `results/startup_delay/` | Four-delay experiment results, learning curves, metadata, and checkpoints. |
+| `results/training_budget/` | Results at both training checkpoints, continued learning curves, metadata, and tabular checkpoints. |
+| `results/deep_tuning/` | Selected DQN/Double DQN settings, candidate summaries, training records, and validation records. |
+| `results/deep_comparison/` | Combined six-controller results for both delay/budget cases, deep learning curves, metadata, timing, and deep checkpoints. |
+| `results/statistics/statistical_comparisons.csv` | Pairwise differences, standard errors, Holm-adjusted p-values, and Bonferroni-adjusted confidence intervals. |
+| `results/statistics/descriptive_statistics.csv` | Mean performance and descriptive variation across workloads and fitted agents. |
+| `results/statistics/joint_setting_changes.csv` | Descriptive differences between delay 1 / 1,000 episodes and delay 4 / 3,000 episodes. |
+| `results/statistics/analysis_notes.json` | Statistical protocol, correction families, assumptions, and limitations. |
+| `results/figures/` | Cost/queue comparisons, learning curves, delay/budget effects, deep tuning heatmaps, and a statistical comparison plot. |
 
-Costs use simulated units. Average queue length counts requests waiting after service at each step and serves as a measure of congestion.
+Experiment folders generally contain `summary.csv`, `test_runs.csv`, `experiment_config.json`, learning-curve CSVs, and `models/`. Tabular checkpoints are JSON; deep checkpoints are `.pt` files. Deep learning curves are saved as `deep_learning_curves.csv`.
+
+Start with **`results/deep_comparison/summary.csv`** for the final six-controller comparison. Use `results/comparison/summary.csv` for the original four-controller study. Consult metadata to identify training budgets, workload seeds, environment settings, and baseline parameters.
+
+## Statistical analysis and interpretation
+
+The analysis includes all three workloads and both final experiment cases. Cost is the primary outcome; average queue is secondary.
+
+- **Workload-paired analysis:** averages the three fitted RL agents on each workload, then compares controllers using 30 paired workload differences. It measures workload variation conditional on those fitted agents.
+- **Training-seed analysis:** averages each fitted agent over the fixed test set, then compares independent training groups using Welch/one-sample t approximations. Baselines have no training-seed variation. Only three fitted agents per RL method provide limited evidence about retraining uncertainty.
+
+Neither analysis jointly estimates training and workload uncertainty. P-values use Holm correction and confidence intervals use Bonferroni correction, separately for each analysis/metric family. Because the corrections differ, a Holm significance flag need not agree with whether a Bonferroni interval excludes zero. The intervals rely on the t-approximation assumptions.
+
+Differences are **method A minus method B**; negative values favor A because lower cost and queue are better. The statistical figure selects the **workload-paired cost analysis** and shows selected tabular-versus-deep comparisons with adjusted intervals.
+
+The two final cases change both startup delay and training budget. Differences between those cases cannot be attributed solely to startup delay. Use the fixed-budget `startup_delay/` experiment for the controlled tabular delay study.
+
+## Figures
+
+```bash
+python generate_figures.py
+```
+
+The updated script includes all three workloads, reads `comparison/` and the combined `deep_comparison/`, and uses the updated statistics schema.
+
+Performance-chart error bars show population SD across test workloads after averaging fitted agents. Learning curves use 100-episode block averages with SD across the three seed-level means. These SD bars/bands are descriptive variation, not confidence intervals. The statistical figure instead uses adjusted confidence intervals.

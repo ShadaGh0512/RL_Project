@@ -71,7 +71,6 @@ plt.rcParams.update({
     "figure.facecolor": "white",
     "axes.facecolor": "white",
     "legend.frameon": False,
-    "pdf.fonttype": 42,
     "savefig.facecolor": "white",
 })
 
@@ -541,7 +540,7 @@ def main(results, out):
             function(*datasets, out / name)
             # Record successful rendering for the final progress summary
             completed.append(name)
-            print(f"Created {name}.png and .pdf")
+            print(f"Created {name}.png")
      
         except (FileNotFoundError, KeyError, ValueError) as exc:
             plt.close("all")
@@ -603,7 +602,7 @@ def main(results, out):
     # Plot selected workload-paired tests using the updated statistics schema
     render("13_statistical_effects", statistical_forest, "statistics/statistical_comparisons.csv")
 
-    print(f"\nCreated {len(completed)} of 13 requested figures (PNG and PDF) in {out}")
+    print(f"\nCreated {len(completed)} of 13 requested figures in {out}")
     if skipped:
         print("Missing or invalid inputs (not plotted):")
         for name, reason in skipped:
