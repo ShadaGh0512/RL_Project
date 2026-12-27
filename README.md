@@ -1,5 +1,9 @@
 # Cloud Server Auto-scaling
 
+**Submitters: Tasneem Mrahel ID-21351411, Shada Ghanem ID-324122258**
+
+**Project Report: [REPORT.pdf](REPORT.pdf)**
+
 This project studies how reinforcement learning can control cloud server capacity while balancing server costs and request congestion. It compares six controllers: **Fixed Capacity, Threshold-Based, Q-Learning, SARSA, DQN, and Double DQN**.
 
 At each simulation step, a controller can remove one active server, keep the current capacity, or request one additional server. The objective is to minimize the combined cost of provisioned servers, queued requests, and accepted scaling actions.
@@ -60,6 +64,7 @@ The deep agents can run on CPU; a GPU is not required.
 | `statistical_analysis.py` | Paired workload tests, separate training-seed analysis, multiple-comparison corrections, and descriptive statistics. |
 | `generate_figures.py` | Generates 13 figures from saved results. |
 | `README.md` | Setup, execution order, outputs, and interpretation notes. |
+| [REPORT.pdf](REPORT.pdf) | Final project report covering problem formulation, methodology, experimental results, discussion, and conclusions. |
 
 Keep these Python files together in the project folder.
 
